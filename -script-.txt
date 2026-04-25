@@ -1,0 +1,45 @@
+<script>
+    const MI_NUMERO = "34624989775";
+    let carrito = [];
+
+    const datosFrutas = [
+        {n: "Naranjas", i: "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400"},
+        {n: "Plátanos", i: "https://images.unsplash.com/photo-1528825831138-d73644ecb7ce?w=400"},
+        {n: "Manzanas", i: "https://images.unsplash.com/photo-1560806887-1e4cd0b6bcd6?w=400"},
+        {n: "Fresas", i: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400"},
+        {n: "Limones", i: "https://images.unsplash.com/photo-1590502593747-42a996133562?w=400"}
+        // Puedes añadir aquí todas las que quieras siguiendo el mismo formato
+    ];
+
+    const datosVerduras = [
+        {n: "Tomates", i: "https://images.unsplash.com/photo-1518977676601-b53f02bad675?w=400"},
+        {n: "Patatas", i: "https://images.unsplash.com/photo-1518977676601-b53f02bad675?w=400"},
+        {n: "Cebollas", i: "https://images.unsplash.com/photo-1508747703725-7197771375a0?w=400"}
+    ];
+
+    function render(datos, id) {
+        const contenedor = document.getElementById(id);
+        datos.forEach(p => {
+            contenedor.innerHTML += `
+                <div class="tarjeta">
+                    <img src="${p.i}" alt="${p.n}">
+                    <div class="info">
+                        <strong>${p.n}</strong>
+                        <button class="btn-add" onclick="add('${p.n}')">Añadir</button>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function add(nombre) {
+        carrito.push(nombre);
+        document.getElementById('n-items').innerText = carrito.length;
+        const msg = encodeURIComponent("¡Hola! Quiero hacer un pedido:\n- " + carrito.join("\n- "));
+        document.getElementById('wa-btn').href = `https://wa.me/${MI_NUMERO}?text=${msg}`;
+    }
+
+    render(datosFrutas, 'lista-frutas');
+    render(datosVerduras, 'lista-verduras');
+</script>
+</body>
+</html>
